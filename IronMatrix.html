@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON MATRIX — Elite Fitness Training Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050505;
+    --bg2: #0d0d0d;
+    --bg3: #111;
+    --red: #e8111a;
+    --red2: #ff3b42;
+    --red-glow: rgba(232,17,26,0.18);
+    --white: #ffffff;
+    --gray: #888;
+    --gray2: #444;
+    --border: rgba(255,255,255,0.07);
+    --mono: 'Share Tech Mono', monospace;
+    --body: 'Outfit', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* ── 1. HEADER / NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw; height: 75px;
+    background: rgba(5,5,5,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 1.2rem; color: var(--red);
+    text-decoration: none; letter-spacing: 0.12em;
+    font-weight: 800;
+  }
+  .nav-logo span { color: var(--white); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--gray); text-decoration: none;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  
+  .nav-btn {
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--red);
+    padding: 6px 18px;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .nav-btn:hover { background: var(--red); color: var(--white); }
+
+  /* ── 2. HERO SECTION ── */
+  #hero {
+    min-height: 95vh;
+    display: flex; align-items: center;
+    padding: 120px 6vw 60px;
+    position: relative; overflow: hidden;
+    background: radial-gradient(circle at 85% 50%, rgba(232,17,26,0.07) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px; align-items: center;
+    width: 100%;
+  }
+  @media (max-width: 992px) { .hero-grid { grid-template-columns: 1fr; } .hero-right { display: none; } }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.78rem; color: var(--red);
+    letter-spacing: 0.15em; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before { content: ''; width: 30px; height: 1px; background: var(--red); }
+
+  .hero-title {
+    font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+    font-weight: 800; line-height: 1.02;
+    letter-spacing: -2px; margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero-title span { color: var(--red); }
+
+  .hero-slogan {
+    font-size: 1.15rem; font-weight: 300;
+    color: var(--gray); line-height: 1.8;
+    max-width: 580px; margin-bottom: 40px;
+    border-left: 2px solid var(--red);
+    padding-left: 20px;
+  }
+
+  .btn-red {
+    background: var(--red); color: #fff;
+    padding: 15px 38px; border-radius: 2px;
+    font-family: var(--body); font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 0 30px rgba(232,17,26,0.35);
+    display: inline-block;
+  }
+  .btn-red:hover { background: var(--red2); transform: translateY(-2px); }
+
+  /* Hero Banner Frame */
+  .hero-banner-container {
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    border-radius: 8px; padding: 18px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+  }
+  .hero-banner-container::before {
+    content: 'TRAINING_ZONE: ONLINE'; position: absolute; top: -10px; left: 20px;
+    background: var(--bg); font-family: var(--mono); font-size: 0.65rem;
+    color: var(--red); padding: 2px 8px; border: 1px solid var(--border);
+  }
+  .banner-img-placeholder {
+    width: 100%; height: 350px;
+    background: linear-gradient(135deg, #181818 0%, #050505 100%);
+    border: 1px solid rgba(255,255,255,0.02);
+    border-radius: 4px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; gap: 12px;
+    position: relative; overflow: hidden;
+  }
+  .banner-img-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(232,17,26,0.05) 0%, transparent 100%);
+  }
+  .pulse-dot { width: 10px; height: 10px; background: var(--red); border-radius: 50%; box-shadow: 0 0 12px var(--red); }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 110px 6vw; position: relative; }
+
+  .sec-label {
+    font-family: var(--mono);
+    font-size: 0.72rem; color: var(--red);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .sec-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--red); }
+
+  .sec-title {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800; letter-spacing: -1px;
+    margin-bottom: 55px; color: var(--white);
+    text-transform: uppercase;
+  }
+  .sec-title span { color: var(--red); }
+
+  /* ── 3. COURSES SECTION ── */
+  #courses { background: var(--bg2); border-top: 1px solid var(--border); }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 26px;
+  }
+
+  .course-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px; display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+    transition: transform .2s, border-color .2s;
+  }
+  .course-card:hover { transform: translateY(-5px); border-color: rgba(232,17,26,0.3); }
+
+  .course-tier {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+    padding: 4px 10px; background: rgba(232,17,26,0.08);
+    color: var(--red); border: 1px solid rgba(232,17,26,0.2);
+    width: max-content; margin: 24px 24px 0; border-radius: 2px;
+  }
+
+  .course-body { padding: 20px 24px 32px; flex-grow: 1; display: flex; flex-direction: column; }
+  
+  .course-name { font-size: 1.35rem; font-weight: 700; margin-bottom: 12px; color: var(--white); text-transform: uppercase; }
+  
+  .course-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.65; margin-bottom: 26px; flex-grow: 1; font-weight: 300; }
+
+  .course-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .meta-item .lbl { font-family: var(--mono); font-size: 0.68rem; color: var(--gray); text-transform: uppercase; margin-bottom: 2px; }
+  .meta-item .val { font-size: 1rem; font-weight: 600; color: var(--white); }
+  .meta-item .val.price { color: var(--red); font-family: var(--mono); font-size: 1.15rem; }
+
+  /* ── ENROLL TRIGGER SECTION ── */
+  #enroll { background: var(--bg); }
+  .enroll-box {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 8px;
+    padding: 60px 40px; text-align: center; max-width: 850px; margin: 0 auto;
+    position: relative; overflow: hidden;
+  }
+  .enroll-box::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(232,17,26,0.06) 0%, transparent 60%);
+  }
+  .enroll-box h3 { font-size: 2rem; font-weight: 800; margin-bottom: 14px; text-transform: uppercase; position: relative; }
+  .enroll-box p { color: var(--gray); font-size: 0.98rem; margin-bottom: 34px; max-width: 540px; margin-left: auto; margin-right: auto; line-height: 1.65; font-weight: 300; position: relative; }
+
+  /* ── 4. FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 60px 6vw 35px;
+  }
+
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 40px; margin-bottom: 45px;
+  }
+
+  .footer-brand .logo { font-family: var(--mono); font-size: 1.2rem; color: var(--red); font-weight: 800; text-decoration: none; letter-spacing: 0.1em; }
+  .footer-brand .logo span { color: var(--white); }
+  .footer-brand p { font-size: 0.88rem; color: var(--gray); margin-top: 12px; max-width: 280px; line-height: 1.6; font-weight: 300; }
+
+  .footer-links-col { display: flex; flex-direction: column; gap: 12px; }
+  .footer-links-col h4 { font-family: var(--mono); font-size: 0.75rem; color: var(--red); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; }
+  .footer-links-col a { font-size: 0.9rem; color: var(--gray); text-decoration: none; transition: color .2s; }
+  .footer-links-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.04); padding-top: 26px;
+    flex-wrap: wrap; gap: 14px;
+  }
+  .footer-copy { font-size: 0.78rem; color: var(--gray2); letter-spacing: 0.05em; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">IRON_<span>MATRIX</span></a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#courses">Training Programs</a></li>
+    <li><a href="#enroll">Enlist Now</a></li>
+    <li><a class="nav-btn" href="#enroll">Member Hub</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag">HIGH-INTENSITY TRAINING CENTER</div>
+      <h1 class="hero-title">
+        Break the Shell.<br>
+        Forge Your <span>Limits</span>
+      </h1>
+      <p class="hero-slogan">
+        Re-engineer your physical output. Access industrial-grade conditioning workflows, custom metabolic targeting protocols, and raw athletic performance matrices designed to build absolute power.
+      </p>
+      <a href="#enroll" class="btn-red">Enroll Now</a>
+    </div>
+    
+    <div class="hero-right">
+      <div class="hero-banner-container">
+        <div class="banner-img-placeholder">
+          <div class="pulse-dot"></div>
+          <span style="font-family: var(--mono); font-size: 1.3rem; letter-spacing: 3px; font-weight:700;">[ MATRIX_PHYSICAL ]</span>
+          <span style="color: var(--gray); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1px;">METABOLIC ACCELERATION HUB // 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="sec-label">01 &mdash; Conditioning Tracks</div>
+  <h2 class="sec-title">The Performance <span>Curriculum</span></h2>
+
+  <div class="courses-grid">
+
+    <div class="course-card">
+      <div class="course-tier">PHASE_01 // BEGINNER</div>
+      <div class="course-body">
+        <h3 class="course-name">Foundation & Kinetic Mobility</h3>
+        <p class="course-desc">
+          Master absolute mechanical baselines. Focus heavily on compound form execution, core core alignment, structural endurance integration, and metabolic baseline adaptation pathways.
+        </p>
+        <div class="course-meta">
+          <div class="meta-item">
+            <div class="lbl">Duration</div>
+            <div class="val">4 Weeks</div>
+          </div>
+          <div class="meta-item">
+            <div class="lbl">Enrollment Fee</div>
+            <div class="val price">BDT 6,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-tier">PHASE_02 // INTERMEDIATE</div>
+      <div class="course-body">
+        <h3 class="course-name">Hypertrophy & Power Splits</h3>
+        <p class="course-desc">
+          Accelerate tissue density and force output. Implements progressive volume overloading models, strict structural symmetry targeting, and explosive macro athletic energy system drilling.
+        </p>
+        <div class="course-meta">
+          <div class="meta-item">
+            <div class="lbl">Duration</div>
+            <div class="val">8 Weeks</div>
+          </div>
+          <div class="meta-item">
+            <div class="lbl">Enrollment Fee</div>
+            <div class="val price">BDT 10,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-tier">PHASE_03 // ADVANCED</div>
+      <div class="course-body">
+        <h3 class="course-name">Elite Conditioning & Shred Matrix</h3>
+        <p class="course-desc">
+          The ultimate physical override protocol. Combines high-velocity conditioning, extreme central nervous system optimization, and severe body composition reconstruction schedules.
+        </p>
+        <div class="course-meta">
+          <div class="meta-item">
+            <div class="lbl">Duration</div>
+            <div class="val">12 Weeks</div>
+          </div>
+          <div class="meta-item">
+            <div class="lbl">Enrollment Fee</div>
+            <div class="val price">BDT 15,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="enroll">
+  <div class="sec-label">02 &mdash; Allocation</div>
+  <div class="enroll-box">
+    <h3>Initialize Transformation Sequence</h3>
+    <p>Secure your personalized rack and allocation lane for the upcoming seasonal training wave. Connect directly with our training directors to clear your orientation.</p>
+    <a href="mailto:enlist@ironmatrix.example.com" class="btn-red">Dispatch Enlistment Ticket</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="#hero">IRON_<span>MATRIX</span></a>
+      <p>Forging high-tier physical capabilities through absolute data tracking and relentless conditioning pipelines.</p>
+    </div>
+    <div class="footer-links-col">
+      <h4>Quick Links</h4>
+      <a href="#hero">Home Matrix</a>
+      <a href="#courses">Training Directory</a>
+      <a href="#enroll">Enlistment Desk</a>
+    </div>
+    <div class="footer-links-col">
+      <h4>HQ Location</h4>
+      <span style="font-size: 0.9rem; color: var(--gray);">Dhaka, Bangladesh</span>
+      <a href="mailto:support@ironmatrix.example.com" style="margin-top: 4px;">hq@ironmatrix.com</a>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2026 IRON MATRIX. All Training Assets and Protocols Secured.</div>
+  </div>
+</footer>
+
+</body>
+</html>
